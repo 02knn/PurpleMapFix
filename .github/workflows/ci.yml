@@ -14,8 +14,8 @@ on:
         default: "1.1.0"
 
 env:
-  # Same commit build.ps1 pins.
-  COMMONLIB_COMMIT: b93280e832f263dbef44e44cbe2936622a02f91a
+  # Same CommonLibVR commit pinned by build.ps1 (includes Skyrim 1.7.x / Address Library v5 support).
+  COMMONLIB_COMMIT: c7e88a3eeec54103e6d8b39c2a90baa0ecc20f7f
 
 jobs:
   tests:
@@ -44,7 +44,7 @@ jobs:
       - name: Get CommonLibSSE-NG
         shell: pwsh
         run: |
-          git clone --recurse-submodules https://github.com/CharmedBaryon/CommonLibSSE-NG.git lib/commonlibsse-ng
+          git clone --recurse-submodules https://github.com/FatelessAI/CommonLibVR.git lib/commonlibsse-ng
           git -C lib/commonlibsse-ng checkout --quiet $env:COMMONLIB_COMMIT
           git -C lib/commonlibsse-ng submodule update --init --recursive --quiet
 
