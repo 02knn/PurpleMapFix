@@ -19,7 +19,7 @@ and Solstheim maps that later plugins had reset.
 1. Requirements:
    - Skyrim SE 1.5.97, AE 1.6.x, or 1.7.99 / 1.7.104 (not VR)
    - [SKSE64](https://skse.silverlock.org/) matching your game runtime (2.3.1 for 1.7.104)
-   - [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444), including the 1.7.104 format-5 file
+   - [Address Library for SKSE Plugins](https://www.nexusmods.com/skyrimspecialedition/mods/32444), including the format-5 data file for Skyrim 1.7.99 / 1.7.104
 2. Download `PurpleMapFix-x.y.z.zip` from the [Releases](../../releases) page.
 3. Install it with Mod Organizer 2 or Vortex like any other mod.
 
