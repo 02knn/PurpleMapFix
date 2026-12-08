@@ -1,7 +1,7 @@
 -- Purple Map Fix - SKSE plugin build file
 -- Build with build.bat (fetches CommonLibSSE-NG into lib/ first), then just: xmake
 
-set_xmakever("2.8.2")
+set_xmakever("3.0.0")
 
 set_project("PurpleMapFix")
 set_version("1.1.0")

@@ -69,10 +69,10 @@ if (-not ($git -and $xmake -and $msvc)) {
 }
 
 Write-Host "`n== Getting CommonLibSSE-NG =="
-# Pinned to the commit the code was written and tested against.
-$commonLibCommit = 'b93280e832f263dbef44e44cbe2936622a02f91a'
+# Pin the MIT CommonLibSSE-NG continuation with Skyrim 1.7.x / Address Library v5 support.
+$commonLibCommit = 'c7e88a3eeec54103e6d8b39c2a90baa0ecc20f7f'
 if (-not (Test-Path (Join-Path $root 'lib\commonlibsse-ng\xmake.lua'))) {
-    git clone --recurse-submodules https://github.com/CharmedBaryon/CommonLibSSE-NG.git lib\commonlibsse-ng
+    git clone --recurse-submodules https://github.com/FatelessAI/CommonLibVR.git lib\commonlibsse-ng
     if ($LASTEXITCODE -ne 0) { Write-Host "Download failed."; Done 5 }
 } else {
     Write-Host "Already downloaded."
