@@ -666,7 +666,7 @@ namespace
 				return Visit::kContinue;  // hidden already (possibly by us)
 			}
 
-			auto  effect = geo->GetGeometryRuntimeData().properties[RE::BSGeometry::States::kEffect].get();
+			auto effect = geo->GetGeometryRuntimeData().shaderProperty.get();
 			if (auto lit = netimmerse_cast<RE::BSLightingShaderProperty*>(effect); lit && lit->material) {
 				HandleLighting(geo, lit, stats);
 			} else if (auto unlit = netimmerse_cast<RE::BSEffectShaderProperty*>(effect); unlit && unlit->material) {
@@ -691,7 +691,7 @@ namespace
 		if ((stats.patched > 0 || stats.hidden > 0) && Settings::showNotification) {
 			const auto msg = std::format("Purple Map Fix: patched {}, hid {} (see PurpleMapFix.log)",
 				stats.patched, stats.hidden);
-			RE::DebugNotification(msg.c_str());
+			RE::SendHUDMessage::ShowHUDMessage(msg.c_str());
 		}
 	}
 
@@ -971,7 +971,7 @@ namespace
 				if (!decided || decided->value.empty() || decided->gameHasIt) {
 					continue;
 				}
-				const auto n = std::min(decided->value.size(), targets[i].size);
+				const auto n = (std::min)(decided->value.size(), targets[i].size);
 				if (std::memcmp(targets[i].data, decided->value.data(), n) == 0) {
 					continue;  // already right
 				}
